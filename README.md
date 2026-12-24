@@ -101,35 +101,3 @@ pytest tests/test_orders.py -v          # concurrency
 pytest tests/test_order_transitions.py  # state machine
 ```
 
-## Design decisions
-
-High-level choices and the reasoning behind them (including alternatives considered) are documented week-by-week in **[docs/ROADMAP.md](docs/ROADMAP.md)**. Use it to understand *why* before reading *how* in the code.
-
-| Topic | Where to read |
-|-------|----------------|
-| Schema, constraints, price snapshots | [Week 1](docs/ROADMAP.md#week-1-marketplace-data-modeling) |
-| JWT auth vs sessions, RBAC dependencies | [Week 2](docs/ROADMAP.md#week-2-authentication--rbac) |
-| Pagination, composable filters | [Week 3](docs/ROADMAP.md#week-3-product-catalog-pagination-filtering-sorting) |
-| Pessimistic vs optimistic inventory locking | [Week 4](docs/ROADMAP.md#week-4-inventory-concurrency) |
-| Order state machine, idempotency | [Week 5](docs/ROADMAP.md#week-5-order-state-machine) |
-| Payments, BackgroundTasks vs Celery | [Week 6](docs/ROADMAP.md#week-6-payments--background-tasks) |
-| Indexes, FTS vs ILIKE, N+1 avoidance | [Week 7](docs/ROADMAP.md#week-7-search-filter-optimization--indexing) |
-| Async stack, test DB strategy | [Week 8](docs/ROADMAP.md#week-8-platform-scaffolding--test-infrastructure) |
-
-Query plan notes and index rationale: **[PERFORMANCE.md](PERFORMANCE.md)**.
-
-## Project layout
-
-```
-app/
-  api/v1/       # routers (auth, products, orders, health)
-  core/         # config, security, auth dependencies
-  db/           # engine, session, metadata
-  models/       # SQLModel entities
-  schemas/      # Pydantic request/response types
-  services/     # business logic
-alembic/        # migrations
-scripts/        # seed_admin, seed_catalog, explain_products
-tests/          # pytest + httpx fixtures
-docs/           # ROADMAP.md (learning guide)
-```
